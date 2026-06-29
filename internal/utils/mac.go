@@ -5,17 +5,12 @@ import (
 	"math/rand"
 	"regexp"
 	"strings"
-	"time"
 )
-
-func init() {
-	rand.Seed(time.Now().UnixNano())
-}
 
 // Generate random MAC address (standard format)
 func RandomMacAddress() string {
 	octets := make([]string, 6)
-	for i := 0; i < 6; i++ {
+	for i := range 6 {
 		octets[i] = fmt.Sprintf("%02X", rand.Intn(256))
 	}
 	return strings.Join(octets, ":")
@@ -47,7 +42,7 @@ func RandomMacWithVendor(vendorPrefix string) string {
 // Generate MAC with different separator
 func RandomMacFormatted(separator string) string {
 	octets := make([]string, 6)
-	for i := 0; i < 6; i++ {
+	for i := range 6 {
 		octets[i] = fmt.Sprintf("%02X", rand.Intn(256))
 	}
 	return strings.Join(octets, separator)
@@ -73,7 +68,7 @@ func IsValidMacAddress(mac string) bool {
 // Generate multiple MAC addresses
 func GenerateMacAddresses(count int) []string {
 	macs := make([]string, count)
-	for i := 0; i < count; i++ {
+	for i := range count {
 		macs[i] = RandomMacAddress()
 	}
 	return macs

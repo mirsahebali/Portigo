@@ -1,0 +1,4 @@
+---@class StorageResource storage resource config
+---@field name string name of the storage resource
+---@field size_mb integer size of the storage resource in megabytes
+---@field mount string mount location of the storage pool
