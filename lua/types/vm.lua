@@ -45,9 +45,9 @@
 
 ---@class CPUConfig Configure virtual CPU resources.
 ---@field vcpus integer Total number of virtual CPUs. [Required]
----@field sockets integer Number of CPU sockets. [Required]
----@field cores integer Number of cores per socket. [Required]
----@field threads integer Number of threads per core. [Required]
+---@field sockets? integer Number of CPU sockets. [Required, Default: 1]
+---@field cores? integer Number of cores per socket. [Required, Default: 1]
+---@field threads? integer Number of threads per core. [Required]
 ---@field model? CPUModel CPU model exposed to the guest. [Optional, Default: "host-passthrough"]
 ---@field pinning? integer[] Pin each vCPU to specific host CPU indexes. [Optional]
 
@@ -57,6 +57,7 @@
 
 ---@class DiskConfig Define a virtual disk attached to the VM.
 ---@field name? string Disk name inside the storage pool. [Optional, Default: "root"]
+---@field image? string location of image. only provided if from="image" [Required]
 ---@field size_gb integer Disk capacity in GB. [Required]
 ---@field format? DiskFormat Disk image format. [Optional, Default: "qcow2"]
 ---@field bus? DiskBus Disk controller exposed to the guest. [Optional, Default: "virtio"]
@@ -119,6 +120,7 @@
 ---@field firewall? FirewallConfig Firewall configuration. [Optional]
 
 ---@class NetworkConfig Configure a virtual network interface.
+---@field from string list of default libvirt network. [Required, Default: "default"]
 ---@field interface InterfaceConfig[] list of interfaces(Empty means no network access) [Optional]
 
 ---@class CloudInitConfig Configure Cloud-Init provisioning.
@@ -168,6 +170,9 @@
 ---@class VMConfig Top-level virtual machine configuration.
 ---@field id? string VM UUID. Auto-generated if omitted. [Optional]
 ---@field name string Unique VM name. [Required]
+---@field from "base" | "template" | "image" "base" from a prebuilt base image, "template" from a user built custom template and "image" to load from image
+---@field machine? string Motherboard and Chipset model to used in the VM. (Recommended for long lived virtual machines to have consistent behavior accross different hosts). Default "pc" uses the hosts motherboard and emulated the vm based on it. [Optional, Default: "pc"]
+---@field kvm_enabled? boolean Use KVM. [Required, Default: false]
 ---@field description? string VM Resource description. [Optional]
 ---@field template string Base image or VM template. [Required]
 ---@field lifecycle? VMLifecycle VM lifecycle configuration. [Optional]
